@@ -51,6 +51,13 @@ fun ProfileUI(modifier: Modifier) {
             fontSize = 14.sp,
             modifier = Modifier.padding(top = 4.dp)
         )
+
+        Text(
+            text = "@ruzzz_ak47",
+            color = Color(0xFFAAAAAA),
+            fontSize = 14.sp,
+            modifier = Modifier.padding(top = 4.dp)
+        )
     }
 
 }
