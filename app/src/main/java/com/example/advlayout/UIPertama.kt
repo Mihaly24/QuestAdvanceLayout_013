@@ -92,5 +92,9 @@ fun ActivitasPertama(modifier: Modifier) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-    )
+    ){
+        Text(
+            text = stringResource(id = R.string.copy),
+        )
+    }
 }
