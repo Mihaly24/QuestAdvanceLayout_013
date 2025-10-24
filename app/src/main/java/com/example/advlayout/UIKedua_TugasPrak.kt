@@ -3,9 +3,11 @@ package com.example.advlayout
 import android.R.attr.background
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -57,10 +59,44 @@ fun ProfielUI (modifier: Modifier) {
 
         Spacer(modifier = Modifier.height(18.dp))
 
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(18.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Image(
+                painter = painterResource(id = R.drawable.facebook),
+                contentDescription = "Facebook",
+                modifier = Modifier
+                    .size(28.dp)
+                    .clickable {}
+            )
+            Image(
+                painter = painterResource(id = R.drawable.whatsapp),
+                contentDescription = "WhatsApp",
+                modifier = Modifier
+                    .size(28.dp)
+                    .clickable {}
+            )
+            Image(
+                painter = painterResource(id = R.drawable.instagram),
+                contentDescription = "Instagram",
+                modifier = Modifier
+                    .size(28.dp)
+                    .clickable {}
+            )
+            Image(
+                painter = painterResource(id = R.drawable.twitter),
+                contentDescription = "X",
+                modifier = Modifier
+                    .size(28.dp)
+                    .clickable {}
+            )
+        }
+
         Text(
             text = "Fairuz Anindya Kurnia",
             color = Color(0xFFAAAAAA),
-            fontSize = 14.sp,
+            fontSize = 22.sp,
             modifier = Modifier.padding(top = 4.dp)
         )
 
