@@ -89,6 +89,23 @@ fun ProfielUI (modifier: Modifier) {
 
         Spacer(modifier = Modifier.height(40.dp))
 
+        Button(
+            onClick = {},
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFDA1E37)),
+            shape = RoundedCornerShape(12.dp),
+            modifier = Modifier
+                .fillMaxWidth(0.9f)
+                .height(50.dp)
+        ) {
+            Text(
+                text = "Log Out",
+                color = Color.White,
+                fontSize = 16.sp
+            )
+        }
+
+        Spacer(modifier = Modifier.weight(1f))
+
     }
 
 }
