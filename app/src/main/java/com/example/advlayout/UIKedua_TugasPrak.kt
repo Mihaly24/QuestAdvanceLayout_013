@@ -3,7 +3,9 @@ package com.example.advlayout
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -38,6 +40,9 @@ fun ProfileUI(modifier: Modifier) {
                 .clip(CircleShape),
             contentScale = ContentScale.Crop
         )
+
+        Spacer(modifier = Modifier.height(18.dp))
+
     }
 
 }
