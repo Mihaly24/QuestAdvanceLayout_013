@@ -20,7 +20,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             AdvLayoutTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    ActivitasPertama(
+                    ProfielUI(
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
