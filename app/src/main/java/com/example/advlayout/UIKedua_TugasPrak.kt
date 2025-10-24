@@ -1,6 +1,5 @@
 package com.example.advlayout
 
-import android.R.attr.background
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -14,12 +13,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -37,14 +38,25 @@ import androidx.compose.ui.unit.sp
 
 @Composable
 fun ProfielUI (modifier: Modifier) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+    ) {
+        Image(
+            painter = painterResource(id = R.drawable.background),
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color.Black.copy(alpha = 0.4f))
+        )
+    }
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(
-                brush = Brush.verticalGradient(
-                    colors = listOf(Color(0xFF111111), Color(0xFF1E1E1E))
-                    )
-                )
             .padding(horizontal = 24.dp, vertical = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ){
@@ -92,10 +104,11 @@ fun ProfielUI (modifier: Modifier) {
                     .clickable {}
             )
         }
+        Spacer(modifier = Modifier.height(15.dp))
 
         Text(
             text = "Fairuz Anindya Kurnia",
-            color = Color(0xFFAAAAAA),
+            color = Color(0xFFDDDDDD),
             fontSize = 22.sp,
             modifier = Modifier.padding(top = 4.dp)
         )
@@ -110,7 +123,7 @@ fun ProfielUI (modifier: Modifier) {
         Spacer(modifier = Modifier.height(10.dp))
 
         Text(
-            text = "Bukan siapa siapa",
+            text = "'Life keeps forcing cruel choices'",
             color = Color(0xFFDDDDDD),
             fontSize = 16.sp,
             fontFamily = FontFamily.Serif,
@@ -123,9 +136,21 @@ fun ProfielUI (modifier: Modifier) {
             verticalArrangement = Arrangement.spacedBy(14.dp),
             modifier = Modifier.fillMaxWidth()
         ){
-            MenuCard("Preferences", Color(0xFF2C2C2C))
-            MenuCard("Privacy", Color(0xFF303030))
-            MenuCard("Setting", Color(0xFF353535))
+            MenuCard(
+                title = "Privacy",
+                icon = R.drawable.shield,
+                actionIcon = R.drawable.arrow
+            )
+            MenuCard(
+                title = "History",
+                icon = R.drawable.history,
+                actionIcon = R.drawable.arrow
+            )
+            MenuCard(
+                title = "Settings",
+                icon = R.drawable.setting,
+                actionIcon = R.drawable.arrow
+            )
         }
 
         Spacer(modifier = Modifier.height(40.dp))
@@ -157,27 +182,61 @@ fun ProfielUI (modifier: Modifier) {
 }
 
 @Composable
-fun MenuCard(title: String, background: Color){
+fun MenuCard(title: String, icon: Int, actionIcon: Int) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .height(58.dp),
-        colors = CardDefaults.cardColors(containerColor = background),
-        shape = RoundedCornerShape(16.dp),
-        elevation = CardDefaults.cardElevation(4.dp)
-    ){
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF2E2E2E)),
+        shape = RoundedCornerShape(14.dp),
+        elevation = CardDefaults.cardElevation(3.dp)
+    ) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 18.dp),
-            contentAlignment = Alignment.CenterStart
+                .padding(horizontal = 18.dp)
         ) {
-            Text(
-                text = title,
-                color = Color.White,
-                fontSize = 17.sp,
-                fontWeight = FontWeight.Medium
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.align(Alignment.CenterStart)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .background(Color(0xFF3C3C3C)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Image(
+                        painter = painterResource(id = icon),
+                        contentDescription = null,
+                        modifier = Modifier.size(40.dp)
+                    )
+                }
+                Spacer(modifier = Modifier.width(14.dp))
+                Text(
+                    text = title,
+                    color = Color.White,
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.Medium
+                )
+            }
+
+            Box(
+                modifier = Modifier
+                    .align(Alignment.CenterEnd)
+                    .size(20.dp)
+                    .clip(CircleShape)
+                    .background(Color(0xFF4A4A4A))
+                    .clickable {},
+                contentAlignment = Alignment.Center
+            ) {
+                Image(
+                    painter = painterResource(id = actionIcon),
+                    contentDescription = null,
+                    modifier = Modifier.size(30.dp)
+                )
+            }
         }
     }
 }
