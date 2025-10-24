@@ -106,6 +106,12 @@ fun ProfielUI (modifier: Modifier) {
 
         Spacer(modifier = Modifier.weight(1f))
 
+        Text(
+            text = "@2025 Ruzzz",
+            color = Color(0xFF777777),
+            fontSize = 12.sp,
+            modifier = Modifier.padding(bottom = 30.dp)
+        )
     }
 
 }
